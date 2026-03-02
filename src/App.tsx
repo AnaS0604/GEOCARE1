@@ -1,16 +1,21 @@
 import { useState } from "react"
+import { Routes, Route, useNavigate } from "react-router-dom"
 import "./Login.css"
 import fondo from "./assets/img.png"
+import Registro from "./pages/record"
+import Mapa from "./pages/Usuario/Busqueda" // <--- Importa tu componente de mapa
+import AdminDashboard from "./pages/Administrador/AdminDashboard" //componente del admin
+
+
+
 {/*import logo from "./assets/Logo1.png"*/}
 
 
-function App() {
+function Login() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const navigate = useNavigate()
 
-  const login = () => {
-    alert(`Email: ${email}\nPassword: ${password}`)
-  }
 
   return (
     <div
@@ -43,12 +48,24 @@ function App() {
           ¿Olvidaste tu contraseña?
         </a>
 
-        <button onClick={login}>Iniciar Sesión</button>
-        <button>Registrarse</button>
+        <button onClick={()=>navigate("/mapa")}>Iniciar Sesión</button>
+        <button onClick={() => navigate("/registro")}>Registrarse</button>
       </div>
     </div>
   )
 }
 
+function App() {
+  return (
+    <Routes>
+      {/* Ruta para el Login (Pantalla principal) */}
+      <Route path="/" element={<Login/>} />
+      {/* Ruta para el Registro */}
+      <Route path="/registro" element={<Registro />} />
+      <Route path="/mapa" element={<Mapa />} />
+      <Route path="/admin" element={<AdminDashboard />} />
+    </Routes>
+  )
+}
 
-export default App
+export default App 
