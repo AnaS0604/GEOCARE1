@@ -1,6 +1,7 @@
 import "./record.css"
 import fondo from "../assets/registro.png"
 import { useNavigate } from "react-router-dom"; //Importar la herramienta
+import { useState } from "react";
 
 
 function Registro() {
@@ -31,7 +32,7 @@ function Registro() {
 
         <label>Contraseña</label>
         <input type="password" placeholder="Contraseña"/>
-
+        
         <button className="btn" onClick={() => navigate("/mapa")}>
   Registrar
 </button>

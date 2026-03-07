@@ -84,6 +84,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  color: #5f6368;
 }
 
 /* MENÚ DESPLEGABLE */
@@ -107,6 +108,12 @@
   padding: 12px 18px;
   text-align: left;
   cursor: pointer;
+  color: #3c4043;
+  width: 100%;
+}
+
+.menu-desplegable button:hover {
+  background-color: #f1f3f4;
 }
 
 /* LISTA DE RESULTADOS */

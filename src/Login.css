@@ -1,157 +1,446 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* src/Login.css */
 
-.fondo {
-  width: 100vw;
+.auth-page {
   height: 100vh;
-  min-height: 100dvh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  background-size: cover;
+  background-position: center;
   position: relative;
 }
 
-/* Capa oscura separada (Estilo SIGEM) */
 .fondo-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Ajusta la opacidad aquí */
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* Oscurece el fondo un poco */
   z-index: 1;
 }
 
-/* Caja del login */
-.login-box {
-  width: 100%;
-  max-width: 380px;
-  padding: 35px;
-
-  background: rgba(255, 255, 255, 0.8);
+/*.container {
+  /*background-color: #fff;
+  background: rgba(255, 255, 255, 0.3); /* Blanco con 30% de opacidad 
   backdrop-filter: blur(10px);
-
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border-radius: 15px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
   position: relative;
-  z-index: 2; /* Para que quede encima del overlay */
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 520px;
+  z-index: 2;
+}*/
+.container {
+  background: rgba(255, 255, 255, 0.15); /* Transparencia sutil */
+  backdrop-filter: blur(15px); /* Desenfoque tipo vidrio */
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  /* Mantén tus otras propiedades */
+  border-radius: 15px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 520px;
+  z-index: 2;
 }
-/*logo*/
-.logo {
-  width: 300px;
-  height: 170px;
-  display: block;
-  margin: 0 auto 10px;
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
 }
 
-/* Título */
-.login-box h1 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-size: 28px;
-  font-weight: bold;
+.sign-in-container {
+  left: 0;
+  width: 50%;
+  z-index: 2;
 }
 
-/* Inputs */
-.login-box input {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 14px;
+.sign-up-container {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
 
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 14px;
+/* Esto asegura que el panel que no está activo sea realmente invisible */
+.container.right-panel-active .sign-in-container {
+  transform: translateX(100%);
+}
+
+.container.right-panel-active .sign-up-container {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+
+@keyframes show {
+  0%, 49.99% { opacity: 0; z-index: 1; }
+  50%, 100% { opacity: 1; z-index: 5; }
 }
 /*Olvide contraseña*/
-.login-ora {
-  width: 100%;
-  text-align: right;
-  display: block;
-}
-/* Botones */
-.login-box button {
-  width: 100%;
-  padding: 12px;
+.login-ora{
+  color: #4FC3F7; /* Azul claro que combina con el diseño */
+  font-size: 13px;
   margin-top: 8px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
 
+.login-ora:hover{
+  color: #81D4FA; /* Más claro al pasar el mouse */
+  text-decoration: underline;
+}
+
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+
+.overlay {
+  background: #2196F3;
+  background: linear-gradient(to right, #2196F3, #00BCD4);
+  color: #FFFFFF;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+
+
+.overlay-panel {
+  position: absolute;
+  display: flex; /* Activa el modo flexible */
+  flex-direction: column; /* Alinea los elementos uno abajo del otro */
+  align-items: center; /* Centra horizontalmente */
+  justify-content: center; /* Centra verticalmente */
+  padding: 0 40px;
+  text-align: center; /* Centra el texto de los h1 y p */
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transition: transform 0.6s ease-in-out;
+  box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+  gap: 15px; /* espacio entre elementos */
+}
+.overlay-panel p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 15px 0 25px; /* Espaciado entre título, texto y botón */
+  max-width: 90%; /* Evita que el texto toque los bordes del panel azul */
+}
+.overlay-panel h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.overlay-panel h2 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.overlay-left { transform: translateX(-20%); }
+.container.right-panel-active .overlay-left { transform: translateX(0); }
+.overlay-right { right: 0; transform: translateX(0); }
+.container.right-panel-active .overlay-right { transform: translateX(20%); }
+
+/* Inputs y botones personalizados */
+form {
+  background-color: transparent;
+  display: flex; /* Activa el modo flexible */
+  flex-direction: column; /* Alinea los elementos uno abajo del otro */
+  align-items: center; /* Centra horizontalmente */
+  /*justify-content: center;  Centra verticalmente */
+  justify-content: flex-start; 
+  padding: 50px 40px;
+  /*padding: 0 40px;*/
+  height: 100%;
+  text-align: center; /* Asegura que el texto largo se vea centrado */
+}
+form h1 {
+  margin-top: 0; /* Elimina espacio extra arriba del título */
+  margin-bottom: 10px; /* Espacio pequeño con el texto de abajo */
+  font-size: 32px; /* Opcional: ajustar tamaño */
+}
+form span {
+  margin-bottom: 25px; /* Espacio antes de que empiecen los inputs */
+  display: block; /* Asegura que el margen funcione correctamente */
+  font-size: 14px;
+}
+input {
+  background-color: #eee;
   border: none;
-  border-radius: 25px;
+  padding: 12px 15px;
+  margin: 8px 0;
+  width: 100%;
+  border-radius: 8px;
+}
 
-  background: linear-gradient(90deg, #6a11cb, #2575fc);
-  color: white;
-  font-size: 15px;
+button {
+  border-radius: 20px;
+  border: 1px solid #2196F3;
+  background-color: #2196F3;
+  color: #FFFFFF;
+  font-size: 12px;
   font-weight: bold;
-
+  padding: 12px 45px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 15px;
   cursor: pointer;
-  transition: 0.2s ease;
 }
 
-.login-box button:hover {
-  transform: scale(1.03);
-  opacity: 0.9;
+button.ghost {
+  background-color: transparent;
+  border-color: #FFFFFF;
 }
 
-/* 📱 Responsive para celulares */
-@media (max-width: 480px) {
-  .login-box {
-    padding: 25px;
-    border-radius: 14px;
+
+/* RESPONSIVE: Tablets y Celulares */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .login-box h1 {
-    font-size: 22px;
+  /* Ocultamos el overlay animado en móviles para simplificar */
+  .overlay-container {
+    display: none; 
+  }
+
+  .form-container {
+    width: 100%;
+    position: relative; /* Cambia de absoluto a relativo para apilarse */
+  }
+
+  /* Si isSignUp es falso, mostramos login; si es verdadero, registro */
+  .sign-in-container, .sign-up-container {
+    width: 100%;
+    transform: none !important;
+  }
+
+  /* Ajuste para que el formulario que no se usa desaparezca totalmente */
+  .container.right-panel-active .sign-in-container {
+    display: none;
+  }
+  
+  .container:not(.right-panel-active) .sign-up-container {
+    display: none;
   }
 }
-.register-container {
-  height: 100vh;
-  width: 100vw;
-  background-image: url("/fondo.jpg"); /* pon tu imagen aquí */
-  background-size: cover;
-  background-position: center;
+.mobile-only-link {
+  display: none; /* Se oculta en PC */
+  margin-top: 15px;
+  color: #2196F3;
+  cursor: pointer;
+  font-size: 14px;
+}
 
+@media (max-width: 768px) {
+  .mobile-only-link {
+    display: block; /* Solo aparece en móviles */
+  }
+}
+
+/**/
+/* Título con Gradiente y Sombra */
+.titulo-llamativo {
+  font-size: 3.8rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+
+  color: #00E5FF; /* color principal uniforme */
+
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.8),
+    0 0 20px rgba(0, 188, 212, 0.6),
+    0 0 30px rgba(33, 150, 243, 0.5);
+
+  animation: pulseGeo 2.5s infinite ease-in-out;
+}
+@keyframes pulseGeo {
+  0% {
+    transform: scale(1);
+    text-shadow:
+      0 0 10px rgba(0, 229, 255, 0.8),
+      0 0 20px rgba(0, 188, 212, 0.6);
+  }
+
+  50% {
+    transform: scale(1.05);
+    text-shadow:
+      0 0 15px rgba(0, 229, 255, 1),
+      0 0 30px rgba(33, 150, 243, 0.8);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+/* Estilo de los Desplegables */
+.desplegables-container {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+
+  width: 100%;
+  max-width: 350px;
+
+  margin-top: 10px;
+  gap: 12px;
+}
+
+details {
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+details:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+summary {
+  font-weight: bold;
+  list-style: none; /* Quita la flecha por defecto */
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
-.card {
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.2);
-  padding: 40px;
-  border-radius: 20px;
-  width: 300px;
-  text-align: center;
+details[open] summary::after {
+  content: '▲';
 }
 
-.card h1 {
-  margin-bottom: 20px;
-}
-
-.card input {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border-radius: 10px;
-  border: none;
-}
-
-.card button {
-  width: 100%;
-  padding: 12px;
+details p {
   margin-top: 10px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(90deg, #4facfe, #a64dff);
-  color: white;
-  font-weight: bold;
+  font-size: 13px;
+  color: #f0f0f0;
+}
+/* Animación suave para desplegables */
+
+/* Cuando el desplegable está abierto */
+details[open] p {
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 10px;
+}
+
+/* Animación del icono de flecha */
+summary::after {
+  content: "▼";
+  font-size: 12px;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+details[open] summary::after {
+  transform: rotate(180deg);
+}
+details {
+  transform: scale(1);
+  transition: all 0.3s ease;
+}
+
+details:hover {
+  transform: scale(1.05);
+}
+
+/* src/Login.css */
+
+/* 1. ESTADO INICIAL: Ambos formularios son invisibles y transparentes */
+.sign-in-container, .sign-up-container {
+  background: transparent !important; /* Vital para el efecto glass */
+  opacity: 0;
+  visibility: hidden;
+  /* Transición suave para que no aparezca de golpe */
+  transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out; 
+}
+
+/* 2. CUANDO EL LOGIN ESTÁ ACTIVO (isSignUp = false) */
+/* Solo mostramos el panel de Iniciar Sesión */
+.container:not(.right-panel-active) .sign-in-container {
+  opacity: 1;
+  visibility: visible;
+  z-index: 5; /* Asegura que esté al frente */
+}
+
+/* 3. CUANDO EL REGISTRO ESTÁ ACTIVO (isSignUp = true) */
+/* Solo mostramos el panel de Crear Cuenta */
+.container.right-panel-active .sign-up-container {
+  opacity: 1;
+  visibility: visible;
+  z-index: 5; /* Asegura que esté al frente */
+  animation: show 0.6s; /* Mantenemos tu animación original */
+}
+
+/* Asegúrate de que form no tenga color de fondo */
+form {
+  background-color: transparent !important;
+}
+
+
+details {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  width: 100%; /* Se ajusta al padding del contenedor padre */
+  max-width: 320px; /* Evita que se vea muy ancho y pierda la forma */
   cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 10px;
+  text-align: center; /* Centra el título y el contenido */
+}
+
+summary {
+  list-style: none;
+  font-weight: bold;
+  font-size: 15px;
+  outline: none;
+  display: block; /* Permite que el centrado funcione mejor */
+}
+
+details p {
+  text-align: center; /* Centra la descripción cuando se abre */
+  font-size: 13px;
+  margin-top: 8px !important;
+  color: #f0f0f0;
+}
+
+/* PARCHE ANTIGLITCH */
+.container:not(.right-panel-active) .sign-up-container {
+  display: none; /* Desaparece por completo el registro si no está activo */
+}
+
+.container.right-panel-active .sign-in-container {
+  display: none; /* Desaparece por completo el login si el registro está activo */
 }
