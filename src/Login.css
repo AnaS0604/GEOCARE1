@@ -1,5 +1,10 @@
 /* src/Login.css */
 
+
+
+/* =========================================
+   ESTILOS GENERALES DE LA PÁGINA DE AUTENTICACIÓN
+   ========================================= */
 .auth-page {
   height: 100vh;
   display: flex;
@@ -10,26 +15,13 @@
   position: relative;
 }
 
+/* Capa oscura sobre la imagen de fondo para mejorar legibilidad */
 .fondo-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0, 0, 0, 0.4); /* Oscurece el fondo un poco */
   z-index: 1;
 }
-
-/*.container {
-  /*background-color: #fff;
-  background: rgba(255, 255, 255, 0.3); /* Blanco con 30% de opacidad 
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
-  position: relative;
-  overflow: hidden;
-  width: 768px;
-  max-width: 100%;
-  min-height: 520px;
-  z-index: 2;
-}*/
 .container {
   background: rgba(255, 255, 255, 0.15); /* Transparencia sutil */
   backdrop-filter: blur(15px); /* Desenfoque tipo vidrio */
@@ -46,6 +38,10 @@
   min-height: 520px;
   z-index: 2;
 }
+
+/* =========================================
+   CONTENEDORES DE FORMULARIOS (Login / Registro)
+   ========================================= */
 .form-container {
   position: absolute;
   top: 0;
@@ -66,6 +62,7 @@
   z-index: 1;
 }
 
+/* Animaciones para el deslizamiento de paneles */
 /* Esto asegura que el panel que no está activo sea realmente invisible */
 .container.right-panel-active .sign-in-container {
   transform: translateX(100%);
@@ -82,6 +79,10 @@
   0%, 49.99% { opacity: 0; z-index: 1; }
   50%, 100% { opacity: 1; z-index: 5; }
 }
+
+/* =========================================
+   ELEMENTOS DEL FORMULARIO
+   ========================================= */
 /*Olvide contraseña*/
 .login-ora{
   color: #4FC3F7; /* Azul claro que combina con el diseño */
@@ -97,6 +98,9 @@
   text-decoration: underline;
 }
 
+/* =========================================
+   PANEL DE SUPERPOSICIÓN (Overlay deslizante)
+   ========================================= */
 .overlay-container {
   position: absolute;
   top: 0;
@@ -216,7 +220,9 @@ button.ghost {
 }
 
 
-/* RESPONSIVE: Tablets y Celulares */
+/* =========================================
+   DISEÑO RESPONSIVE (Móviles y Tablets)
+   ========================================= */
 @media (max-width: 768px) {
   .container {
     width: 95%;
@@ -272,35 +278,12 @@ button.ghost {
   letter-spacing: 4px;
   text-transform: uppercase;
   text-align: center;
-
-  color: #00E5FF; /* color principal uniforme */
-
-  text-shadow:
-    0 0 10px rgba(0, 229, 255, 0.8),
-    0 0 20px rgba(0, 188, 212, 0.6),
-    0 0 30px rgba(33, 150, 243, 0.5);
-
-  animation: pulseGeo 2.5s infinite ease-in-out;
+  color: #FFFFFF; /* blanco */
 }
-@keyframes pulseGeo {
-  0% {
-    transform: scale(1);
-    text-shadow:
-      0 0 10px rgba(0, 229, 255, 0.8),
-      0 0 20px rgba(0, 188, 212, 0.6);
-  }
 
-  50% {
-    transform: scale(1.05);
-    text-shadow:
-      0 0 15px rgba(0, 229, 255, 1),
-      0 0 30px rgba(33, 150, 243, 0.8);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
+/* =========================================
+   COMPONENTES DE DETALLES (Desplegables)
+   ========================================= */
 /* Estilo de los Desplegables */
 .desplegables-container {
   display: flex;
